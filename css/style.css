@@ -1146,53 +1146,78 @@ body.pf-modal-open {
     }
 }
 
-/* BENEFITS GRID */
+/* BENEFITS */
 .benefits-section {
     background: transparent;
 }
 
-.benefits-grid {
+.section-header--lead {
+    align-items: flex-start;
+}
+
+.section-header--lead > .section-subtitle {
+    max-width: 380px;
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+
+.benefits-layout {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 48px 32px;
-    background: none;
-    border: none;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 64px;
+    align-items: start;
 }
 
-.benefit-card {
-    background: transparent;
-    border-top: 1px solid var(--border);
-    padding: 28px 0 0;
-    text-align: left;
+.benefits-intro .section-subtitle {
+    max-width: 320px;
 }
 
-.benefit-card:hover {
-    background: transparent;
+.benefit-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-dark);
 }
 
-.benefit-card:hover i {
-    transform: none;
-    color: var(--accent);
+.benefit-list li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 24px;
+    padding: 26px 16px 26px 0;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.2s ease;
 }
 
-.benefit-card i {
-    font-size: 24px;
-    margin-bottom: 20px;
-    color: var(--accent);
+.benefit-list li:hover {
+    background: var(--bg-light);
 }
 
-.benefit-card h4 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 10px;
+.benefit-index {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.9;
+    color: var(--text-muted2);
+    transition: color 0.2s ease;
+}
+
+.benefit-list li:hover .benefit-index {
     color: var(--text);
 }
 
-.benefit-card p {
+.benefit-list h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.benefit-list p {
     font-size: 14px;
     color: var(--text-muted);
-    line-height: 1.6;
+    line-height: 1.7;
+    max-width: 48ch;
 }
 
 /* PROCESS */
@@ -1200,6 +1225,71 @@ body.pf-modal-open {
     background: transparent;
 }
 
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.process-steps li {
+    position: relative;
+    padding: 34px 32px 0 0;
+    border-top: 1px solid var(--border);
+    transition: border-color 0.2s ease;
+}
+
+.process-steps li:hover {
+    border-color: var(--border-dark);
+}
+
+.process-steps li::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 3px;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--border-dark);
+    background: var(--bg);
+    transform: rotate(45deg);
+    transition: background-color 0.2s ease;
+}
+
+.process-steps li:hover::before {
+    background: var(--text);
+}
+
+.process-steps li:last-child {
+    padding-right: 0;
+}
+
+.step-index {
+    display: block;
+    margin-bottom: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted2);
+}
+
+.process-steps h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.process-steps p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 28ch;
+}
+
+/* PROCESS CARDS (check page) */
 .process-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1290,55 +1380,55 @@ body.pf-modal-open {
     line-height: 1.6;
 }
 
-/* TECH STACK */
+/* TECH TAGS */
 .tech-section {
     background: transparent;
 }
 
-.tech-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0 32px;
-}
-
-.tech-item {
-    background: transparent;
-    border: none;
-    border-top: 1px solid var(--border);
-    border-radius: 0;
-    padding: 28px 0;
-    text-align: left;
-    position: relative;
+.tech-tags {
     display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tech-tags .tech-item {
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    gap: 14px;
-    min-height: 0;
-    cursor: pointer;
+    gap: 10px;
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: default;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.tech-item:hover {
-    border-color: var(--border);
-    transform: none;
-    box-shadow: none;
+.tech-tags .tech-item:hover,
+.tech-tags .tech-item.tooltip-active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
 }
 
-.tech-item i {
-    font-size: 22px;
-    margin-bottom: 0;
+.tech-tags .tech-item i {
+    width: 20px;
+    font-size: 18px;
+    text-align: center;
     color: var(--accent);
     transition: color 0.2s ease;
-    width: 24px;
-    text-align: center;
 }
 
-.tech-item:hover i {
-    color: var(--accent);
+.tech-tags .tech-item:hover i,
+.tech-tags .tech-item.tooltip-active i {
+    color: var(--bg);
 }
 
-.tech-item span {
-    font-size: 15px;
+.tech-tags .tech-item span {
+    font-size: 14px;
     font-weight: 500;
-    color: var(--text);
 }
 
 /* Tooltip */
@@ -1377,6 +1467,58 @@ body.pf-modal-open {
 .tech-item.tooltip-active::after {
     opacity: 1;
     transform: translateX(-50%) translateY(-12px);
+}
+
+/* INDUSTRIES */
+.industry-list {
+    border-top: 1px solid var(--border-dark);
+}
+
+.industry-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 48px;
+    align-items: start;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.2s ease;
+}
+
+.industry-row:hover {
+    background: var(--bg-light);
+}
+
+.industry-name {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.industry-name i {
+    width: 24px;
+    flex: none;
+    text-align: center;
+    font-size: 17px;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.industry-row:hover .industry-name i {
+    color: var(--accent);
+}
+
+.industry-name h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.industry-row p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 60ch;
 }
 
 /* CONTACTS */
@@ -2796,11 +2938,30 @@ footer {
     }
     
     .services-grid,
-    .benefits-grid,
-    .tech-grid,
     .testimonials-grid,
     .pricing-grid,
     .portfolio-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .benefits-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .process-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .process-steps li:nth-child(2n) {
+        padding-right: 0;
+    }
+
+    .industry-row {
+        gap: 32px;
+    }
+
+    .process-grid {
         grid-template-columns: repeat(3, 1fr);
     }
     
@@ -2815,10 +2976,6 @@ footer {
     .pricing-card.featured,
     .pricing-card.featured:hover {
         transform: none;
-    }
-    
-    .process-grid {
-        grid-template-columns: repeat(3, 1fr);
     }
     
     .hours-grid {
@@ -2870,9 +3027,6 @@ footer {
     }
     
     .services-grid,
-    .benefits-grid,
-    .process-grid,
-    .tech-grid,
     .contacts-grid,
     .portfolio-grid,
     .map-locations {
@@ -2916,11 +3070,12 @@ footer {
     }
 
     .services-grid,
-    .benefits-grid,
-    .process-grid,
-    .tech-grid,
     .contacts-grid,
     .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -2978,16 +3133,44 @@ footer {
         width: 100%;
     }
     
+    .benefit-list li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 16px;
+        padding: 22px 0;
+    }
+    
+    .process-steps {
+        grid-template-columns: 1fr;
+    }
+    
     .process-grid {
         grid-template-columns: 1fr;
     }
     
-    .benefits-grid {
-        grid-template-columns: 1fr;
+    .process-steps li {
+        padding: 30px 0 32px;
     }
     
-    .tech-grid {
+    .process-steps li:last-child {
+        padding-bottom: 0;
+    }
+    
+    .industry-row {
         grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 22px 0;
+    }
+    
+    .industry-name {
+        gap: 12px;
+    }
+    
+    .tech-tags {
+        gap: 8px;
+    }
+    
+    .tech-tags .tech-item {
+        padding: 10px 16px;
     }
     
     .testimonials-grid {
