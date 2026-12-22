@@ -577,7 +577,7 @@ $c['mtasts'] = $mtaSts !== ''
 $emailCount = preg_match_all('~[a-z0-9._%+\-]+@' . preg_quote($host, '~') . '~i', $plainText);
 $c['emails'] = $emailCount > 0
     ? ['status' => 'warn', 'detail' => $emailCount . ' adreses atklātā tekstā']
-    : ['status' => 'pass', 'detail' => 'Nav atklātu adreses'];
+    : ['status' => 'pass', 'detail' => 'Nav atklātu adrešu'];
 
 // AI and content visibility.
 $robots = $aux['robots'];
@@ -685,7 +685,7 @@ function localize_detail(string $detail, string $lang): string
         'CAA ieraksts ir' => 'CAA record present',
         'Nav CAA ieraksta' => 'No CAA record',
         'Nav MTA-STS ieraksta' => 'No MTA-STS record',
-        'Nav atklātu adreses' => 'No exposed addresses',
+        'Nav atklātu adrešu' => 'No exposed addresses',
         'robots.txt nav atrasts' => 'robots.txt not found',
         'Visa lapa aizliegta robotiem' => 'Whole site disallowed for crawlers',
         'MI roboti nav aizliegti' => 'AI crawlers are not blocked',
